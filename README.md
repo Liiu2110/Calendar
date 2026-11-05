@@ -1,27 +1,30 @@
-Terminal-based personal calendar and task management.
+# Chronos – Personal Calendar and Task Management
 
-1. Project Goal
+## 1. Project Goal
 
-Time management, managing deadlines, but I can customize it.
+Chronos is a locally hosted personal calendar and task management application designed to improve time management, organize deadlines, and provide a customizable scheduling experience.
 
-2. Minimum Viable Product (MVP)
+The application aims to combine task management and calendar functionality in one place, allowing users to organize their responsibilities and monitor their progress.
 
-Working calendar and todo list.
+## 2. Minimum Viable Product (MVP)
 
-Core Features
+A functional calendar and task management application with local data persistence.
 
-Feature| Description
-Task Creation| Add tasks with a title, description, and relevant dates.
-Task Management| View, edit, and delete existing tasks.
-Task Completion| Mark tasks as completed or reopen them.
-Data Persistence| Save and load tasks using local files.
-Calendar View| Display tasks organized by date.
-Daily Overview| View today's tasks and upcoming deadlines.
-Task Scheduling| Assign and modify scheduled dates and deadlines.
+### Core Features
 
-Task Attributes
+| Feature | Description |
+|---|---|
+| Task Creation | Add tasks with a title, description, and relevant dates. |
+| Task Management | View, edit, and delete existing tasks. |
+| Task Completion | Mark tasks as completed or reopen them. |
+| Data Persistence | Save and load tasks using local JSON files. |
+| Calendar View | Display tasks organized by date. |
+| Daily Overview | View today's tasks and upcoming deadlines. |
+| Task Scheduling | Assign and modify scheduled dates and deadlines. |
 
-Each task will contain the following information:
+### Task Attributes
+
+Each task will contain:
 
 - Task ID
 - Title
@@ -31,18 +34,26 @@ Each task will contain the following information:
 - Completion Status
 - Priority
 
-3. Future Plans
+## 3. Future Plans
 
-Create project structure, initialize Git, configure Java
-Create the calendar, view.
-Create the Task class with ID, title, description, date, deadline, status, and priority.
-Implement creating, viewing, editing, and deleting tasks.
-Implement saving and loading tasks using local CSV or JSON files.
+- Implement a monthly calendar interface.
+- Add weekly and daily calendar views.
+- Introduce an Eisenhower Matrix for task prioritization.
+- Implement task filtering and searching.
+- Add customizable scheduling options.
+- Improve the user interface and user experience.
+- Add recurring tasks and reminders.
 
-4. Technology Stack
+## 4. Technology Stack
 
-Technology| Purpose
-Java| Main application logic and task management.
-CSV / JSON| Local data storage and persistence.
-Java "java.time"| Date and time management.
-Git / GitHub| Version control and project management.
+| Technology | Purpose |
+|---|---|
+| Java | Main application logic and task management. |
+| Spring Boot | Backend development and API management. |
+| HTML | Structure of the user interface. |
+| CSS | Interface styling and layout. |
+| JavaScript | Frontend interactions and API communication. |
+| JSON | Local data storage and persistence. |
+| Maven | Dependency management and project building. |
+| Java `java.time` | Date and time management. |
+| Git / GitHub | Version control and project management. |
