@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chronos - Personal Calendar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <h2>Chronos.</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Tasks</a>
+                <a href="#">Calendar</a>
+            </nav>
+
+            <p class="sidebar-footer">
+                Personal Time Management
+            </p>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Organize your time, one day at a time.</p>
+                </div>
+
+                <span id="today"></span>
+            </header>
+
+            <section class="overview">
+
+                <div class="overview-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Remaining</h3>
+                    <p id="remainingTasks">0</p>
+                </div>
+
+            </section>
+
+            <section class="task-section">
+
+                <h2>Add a New Task</h2>
+
+                <form id="taskForm">
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Task title"
+                        required
+                    >
+
+                    <textarea
+                        id="description"
+                        placeholder="Description"
+                    ></textarea>
+
+                    <label>Scheduled Date</label>
+                    <input type="date" id="scheduledDate">
+
+                    <label>Deadline</label>
+                    <input type="date" id="deadline">
+
+                    <label>Priority</label>
+
+                    <select id="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <button type="submit">Add Task</button>
+
+                </form>
+
+            </section>
+
+            <section class="task-section">
+
+                <h2>My Tasks</h2>
+
+                <div id="taskList"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
