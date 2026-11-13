@@ -197,3 +197,139 @@ button:hover {
         gap: 10px;
     }
 }
+
+
+/* Calendar */
+
+.calendar-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calendar-header p {
+    color: #777;
+    margin-top: 6px;
+}
+
+.calendar-navigation {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar-navigation button {
+    min-width: 40px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 0;
+    color: #777;
+}
+
+#calendarDays {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    min-height: 85px;
+    background: #f7f7fa;
+    color: #25263a;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: left;
+    position: relative;
+}
+
+.calendar-day:hover {
+    background: #eeeeff;
+}
+
+.calendar-day.today {
+    border: 2px solid #5556a5;
+}
+
+.calendar-day.selected {
+    background: #e7e7ff;
+    border: 2px solid #5556a5;
+}
+
+.calendar-day.other-month {
+    opacity: 0.35;
+}
+
+.task-indicator {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #5556a5;
+    font-weight: bold;
+}
+
+.selected-day {
+    border-top: 1px solid #eee;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.selected-day h3 {
+    margin-bottom: 15px;
+}
+
+.selected-task {
+    padding: 12px;
+    background: #f7f7fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.selected-task p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+@media (max-width: 750px) {
+
+    .calendar-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    #calendarDays {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    .task-indicator {
+        font-size: 9px;
+    }
+}
