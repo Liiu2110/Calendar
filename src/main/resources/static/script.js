@@ -339,12 +339,17 @@ function displaySelectedDay() {
 }
 
 
+
 // Previous month
 document.getElementById("previousMonth").addEventListener(
     "click",
     () => {
 
-        currentDate.setMonth(currentDate.getMonth() - 1);
+        currentDate = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth() - 1,
+            1
+        );
 
         renderCalendar();
 
@@ -357,7 +362,11 @@ document.getElementById("nextMonth").addEventListener(
     "click",
     () => {
 
-        currentDate.setMonth(currentDate.getMonth() + 1);
+        currentDate = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth() + 1,
+            1
+        );
 
         renderCalendar();
 
