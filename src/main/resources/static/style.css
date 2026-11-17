@@ -333,3 +333,32 @@ button:hover {
         font-size: 9px;
     }
 }
+
+
+/* Task Templates */
+
+.template-section {
+    margin-bottom: 25px;
+}
+
+.template-section h3 {
+    margin-bottom: 12px;
+}
+
+.template-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.template-btn {
+    background: #eeeeff;
+    color: #44458b;
+    border: 1px solid #ddddff;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.template-btn:hover {
+    background: #ddddff;
+}
