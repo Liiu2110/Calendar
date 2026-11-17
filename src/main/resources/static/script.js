@@ -12,6 +12,70 @@ let currentDate = new Date();
 let selectedDate = new Date();
 
 
+// Task templates
+
+const taskTemplates = {
+
+    test: {
+        title: "Test",
+        description: "Prepare and study for a test.",
+        priority: "High"
+    },
+
+    homework: {
+        title: "Homework",
+        description: "Complete and submit homework.",
+        priority: "Medium"
+    },
+
+    birthday: {
+        title: "Birthday",
+        description: "Remember and celebrate a birthday.",
+        priority: "Low"
+    }
+
+};
+
+
+// Apply selected template
+function applyTemplate(templateName) {
+
+    const template = taskTemplates[templateName];
+
+    if (!template) {
+        return;
+    }
+
+    document.getElementById("title").value =
+        template.title;
+
+    document.getElementById("description").value =
+        template.description;
+
+    document.getElementById("priority").value =
+        template.priority;
+
+    // Set scheduled date to selected calendar date
+    document.getElementById("scheduledDate").value =
+        formatDate(selectedDate);
+
+}
+
+
+// Listen for template selection
+document.querySelectorAll(".template-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const templateName = button.dataset.template;
+
+        applyTemplate(templateName);
+
+    });
+
+});
+
+
 // Format date as YYYY-MM-DD using local time
 function formatDate(date) {
 
