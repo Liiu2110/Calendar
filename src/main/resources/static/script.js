@@ -1,18 +1,18 @@
-
 const API = "/api/tasks";
 
 const taskForm = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");
-
 const calendarDays = document.getElementById("calendarDays");
 
 let tasks = [];
-
+let availableTags = [];
 let currentDate = new Date();
 let selectedDate = new Date();
 
 
-// Task templates
+// ==========================================
+// TASK TEMPLATES
+// ==========================================
 
 const taskTemplates = {
 
@@ -55,7 +55,6 @@ function applyTemplate(templateName) {
     document.getElementById("priority").value =
         template.priority;
 
-    // Set scheduled date to selected calendar date
     document.getElementById("scheduledDate").value =
         formatDate(selectedDate);
 
@@ -76,6 +75,10 @@ document.querySelectorAll(".template-btn").forEach(button => {
 });
 
 
+// ==========================================
+// DATE FUNCTIONS
+// ==========================================
+
 // Format date as YYYY-MM-DD using local time
 function formatDate(date) {
 
@@ -91,6 +94,10 @@ function formatDate(date) {
 document.getElementById("today").textContent =
     new Date().toLocaleDateString();
 
+
+// ==========================================
+// LOAD TASKS
+// ==========================================
 
 // Retrieve tasks from Java
 async function loadTasks() {
@@ -118,7 +125,249 @@ async function loadTasks() {
 }
 
 
-// Display all tasks
+// ==========================================
+// TAG MANAGEMENT
+// ==========================================
+
+// Load saved tags from the backend
+async function loadTags() {
+
+    try {
+
+        const response = await fetch("/api/tags");
+
+        if (!response.ok) {
+            throw new Error("Could not retrieve tags");
+        }
+
+        availableTags = await response.json();
+
+        displayTags();
+        displayTagOptions();
+
+        // Refresh task displays so tag colors and names are updated
+        displayTasks();
+        displaySelectedDay();
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to load tags.");
+
+    }
+}
+
+
+// Display tags in the tag manager
+function displayTags() {
+
+    const tagList = document.getElementById("tagList");
+
+    tagList.innerHTML = "";
+
+    availableTags.forEach(tag => {
+
+        const tagItem = document.createElement("div");
+        tagItem.className = "tag-item";
+
+        const tagName = document.createElement("span");
+
+        tagName.textContent = tag.name;
+        tagName.style.backgroundColor = tag.color;
+        tagName.style.color = "#ffffff";
+        tagName.className = "tag-label";
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "×";
+        deleteButton.type = "button";
+
+        deleteButton.addEventListener("click", () => {
+            deleteTag(tag.name);
+        });
+
+        tagItem.appendChild(tagName);
+        tagItem.appendChild(deleteButton);
+
+        tagList.appendChild(tagItem);
+
+    });
+
+}
+
+
+// Display available tags in the task selector
+function displayTagOptions() {
+
+    const selector = document.getElementById("taskTags");
+
+    selector.innerHTML = "";
+
+    availableTags.forEach(tag => {
+
+        const option = document.createElement("option");
+
+        option.value = tag.name;
+        option.textContent = tag.name;
+
+        selector.appendChild(option);
+
+    });
+
+}
+
+
+// Create a new tag
+async function createTag() {
+
+    const nameInput = document.getElementById("newTagName");
+    const colorInput = document.getElementById("newTagColor");
+
+    const name = nameInput.value.trim();
+    const color = colorInput.value;
+
+    if (!name) {
+
+        alert("Please enter a tag name.");
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch("/api/tags", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name,
+                color: color
+            })
+
+        });
+
+        if (!response.ok) {
+
+            const message = await response.text();
+
+            alert(message);
+            return;
+
+        }
+
+        nameInput.value = "";
+
+        await loadTags();
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to create tag. Please try again.");
+
+    }
+
+}
+
+
+// Delete a tag
+async function deleteTag(name) {
+
+    const confirmed = confirm(
+        `Are you sure you want to delete the "${name}" tag?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/tags/${encodeURIComponent(name)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!response.ok) {
+
+            alert("Could not delete this tag.");
+            return;
+
+        }
+
+        await loadTags();
+        await loadTasks();
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to delete this tag.");
+
+    }
+
+}
+
+
+// Display tag labels on tasks
+function renderTaskTags(tags) {
+
+    if (!tags || tags.length === 0) {
+        return "";
+    }
+
+    return tags.map(tagName => {
+
+        const tag = availableTags.find(
+            item => item.name === tagName
+        );
+
+        if (!tag) {
+            return "";
+        }
+
+        return `
+            <span class="task-tag"
+                style="background-color: ${tag.color}">
+                ${escapeTagText(tag.name)}
+            </span>
+        `;
+
+    }).join("");
+
+}
+
+
+// Escape HTML characters in tag names
+function escapeTagText(text) {
+
+    return text.replace(/[&<>"']/g, character => {
+
+        const replacements = {
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        };
+
+        return replacements[character];
+
+    });
+
+}
+
+
+// ==========================================
+// DISPLAY TASKS
+// ==========================================
+
 function displayTasks() {
 
     taskList.innerHTML = "";
@@ -151,13 +400,24 @@ function displayTasks() {
             " | Deadline: " + (task.deadline || "Not set");
 
         const priority = document.createElement("p");
+
         priority.className = "priority";
         priority.textContent = "Priority: " + task.priority;
 
+        // Display task tags
+        const tagsContainer = document.createElement("div");
+
+        tagsContainer.className = "task-tags";
+        tagsContainer.innerHTML = renderTaskTags(task.tags);
+
+        // Task action buttons
         const actions = document.createElement("div");
+
         actions.className = "task-actions";
 
         const completeButton = document.createElement("button");
+
+        completeButton.type = "button";
 
         completeButton.textContent =
             task.completed ? "Reopen" : "Complete";
@@ -170,19 +430,30 @@ function displayTasks() {
 
         });
 
+
         const editButton = document.createElement("button");
+
+        editButton.type = "button";
         editButton.textContent = "Edit";
 
         editButton.addEventListener("click", () => {
+
             editTask(task);
+
         });
 
+
         const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
         deleteButton.textContent = "Delete";
 
         deleteButton.addEventListener("click", () => {
+
             deleteTask(task.id);
+
         });
+
 
         actions.append(
             completeButton,
@@ -190,11 +461,13 @@ function displayTasks() {
             deleteButton
         );
 
+
         card.append(
             title,
             description,
             dates,
             priority,
+            tagsContainer,
             actions
         );
 
@@ -202,6 +475,8 @@ function displayTasks() {
 
     });
 
+
+    // Update task statistics
     document.getElementById("totalTasks").textContent =
         tasks.length;
 
@@ -213,6 +488,10 @@ function displayTasks() {
 
 }
 
+
+// ==========================================
+// CALENDAR
+// ==========================================
 
 // Render monthly calendar
 function renderCalendar() {
@@ -244,12 +523,14 @@ function renderCalendar() {
 
     const selected = formatDate(selectedDate);
 
+
     // Display 42 calendar cells
     for (let i = 0; i < 42; i++) {
 
         let day;
         let cellDate;
         let isOtherMonth = false;
+
 
         if (i < firstDay) {
 
@@ -287,12 +568,15 @@ function renderCalendar() {
 
         }
 
+
         const dateString = formatDate(cellDate);
 
         const dayButton = document.createElement("button");
 
+        dayButton.type = "button";
         dayButton.className = "calendar-day";
         dayButton.textContent = day;
+
 
         if (dateString === today) {
             dayButton.classList.add("today");
@@ -306,10 +590,12 @@ function renderCalendar() {
             dayButton.classList.add("other-month");
         }
 
+
         // Find tasks scheduled on this date
         const dayTasks = tasks.filter(task =>
             task.scheduledDate === dateString
         );
+
 
         if (dayTasks.length > 0) {
 
@@ -324,9 +610,12 @@ function renderCalendar() {
 
         }
 
+
+        // Select calendar date
         dayButton.addEventListener("click", () => {
 
             selectedDate = cellDate;
+
             currentDate = new Date(
                 cellDate.getFullYear(),
                 cellDate.getMonth(),
@@ -341,12 +630,17 @@ function renderCalendar() {
 
         });
 
+
         calendarDays.appendChild(dayButton);
 
     }
 
 }
 
+
+// ==========================================
+// SELECTED DAY TASKS
+// ==========================================
 
 // Display tasks for the selected date
 function displaySelectedDay() {
@@ -364,20 +658,25 @@ function displaySelectedDay() {
             }
         );
 
+
     const container = document.getElementById("selectedDayTasks");
 
     container.innerHTML = "";
 
+
     const dayTasks = tasks.filter(task =>
         task.scheduledDate === selected
     );
+
 
     if (dayTasks.length === 0) {
 
         container.textContent = "No tasks scheduled.";
 
         return;
+
     }
+
 
     dayTasks.forEach(task => {
 
@@ -386,6 +685,7 @@ function displaySelectedDay() {
         card.className = "selected-task";
 
         const title = document.createElement("strong");
+
         title.textContent = task.title;
 
         const details = document.createElement("p");
@@ -394,7 +694,19 @@ function displaySelectedDay() {
             "Priority: " + task.priority +
             " | " + (task.completed ? "Completed" : "Pending");
 
-        card.append(title, details);
+
+        // Display task tags
+        const tagsContainer = document.createElement("div");
+
+        tagsContainer.className = "task-tags";
+        tagsContainer.innerHTML = renderTaskTags(task.tags);
+
+
+        card.append(
+            title,
+            details,
+            tagsContainer
+        );
 
         container.appendChild(card);
 
@@ -403,6 +715,9 @@ function displaySelectedDay() {
 }
 
 
+// ==========================================
+// CALENDAR NAVIGATION
+// ==========================================
 
 // Previous month
 document.getElementById("previousMonth").addEventListener(
@@ -456,10 +771,24 @@ document.getElementById("todayButton").addEventListener(
 );
 
 
-// Create a task
+// ==========================================
+// CREATE TAG BUTTON
+// ==========================================
+
+document.getElementById("createTagButton").addEventListener(
+    "click",
+    createTag
+);
+
+
+// ==========================================
+// CREATE TASK
+// ==========================================
+
 taskForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
+
 
     const task = {
 
@@ -477,9 +806,15 @@ taskForm.addEventListener("submit", async function(event) {
         priority:
             document.getElementById("priority").value,
 
-        completed: false
+        completed: false,
+
+        // Get all selected tags
+        tags: Array.from(
+            document.getElementById("taskTags").selectedOptions
+        ).map(option => option.value)
 
     };
+
 
     const response = await fetch(API, {
 
@@ -493,10 +828,14 @@ taskForm.addEventListener("submit", async function(event) {
 
     });
 
+
     if (!response.ok) {
+
         alert("Could not create task.");
         return;
+
     }
+
 
     if (task.scheduledDate) {
 
@@ -512,23 +851,28 @@ taskForm.addEventListener("submit", async function(event) {
 
     }
 
+
     taskForm.reset();
 
     document.getElementById("scheduledDate").value =
         formatDate(selectedDate);
 
-    loadTasks();
+    await loadTasks();
 
 });
 
 
-// Update a task
+// ==========================================
+// UPDATE TASK
+// ==========================================
+
 async function updateTask(task, changes) {
 
     const updatedTask = {
         ...task,
         ...changes
     };
+
 
     await fetch(API + "/" + task.id, {
 
@@ -542,12 +886,16 @@ async function updateTask(task, changes) {
 
     });
 
-    loadTasks();
+
+    await loadTasks();
 
 }
 
 
-// Edit a task
+// ==========================================
+// EDIT TASK
+// ==========================================
+
 async function editTask(task) {
 
     const title = prompt("Task title:", task.title);
@@ -555,6 +903,7 @@ async function editTask(task) {
     if (title === null || title.trim() === "") {
         return;
     }
+
 
     const description = prompt(
         "Description:",
@@ -565,11 +914,17 @@ async function editTask(task) {
         return;
     }
 
+
     const updatedTask = {
+
         ...task,
+
         title: title.trim(),
+
         description: description
+
     };
+
 
     await fetch(API + "/" + task.id, {
 
@@ -583,29 +938,43 @@ async function editTask(task) {
 
     });
 
-    loadTasks();
+
+    await loadTasks();
 
 }
 
 
-// Delete a task
+// ==========================================
+// DELETE TASK
+// ==========================================
+
 async function deleteTask(id) {
 
     if (!confirm("Are you sure you want to delete this task?")) {
         return;
     }
 
+
     await fetch(API + "/" + id, {
+
         method: "DELETE"
+
     });
 
-    loadTasks();
+
+    await loadTasks();
 
 }
 
 
-// Initialize application
+// ==========================================
+// INITIALIZE APPLICATION
+// ==========================================
+
 document.getElementById("scheduledDate").value =
     formatDate(selectedDate);
 
+
+// Load tasks and tags when the application starts
 loadTasks();
+loadTags();

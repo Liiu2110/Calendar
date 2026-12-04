@@ -2,6 +2,8 @@ package com.chronos;
 
 import java.time.LocalDate;
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
 
 // Represents a task created by the user.
 // Each task stores its details, dates, completion status, and priority.
@@ -104,5 +106,16 @@ public class Task {
 
     public void setPriority(String priority) {
         this.priority = priority;
+    }
+
+    // Tag system
+    private List<String> tags = new ArrayList<>();
+
+    public List<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(List<String> tags) {
+        this.tags = tags == null ? new ArrayList<>() : tags;
     }
 }

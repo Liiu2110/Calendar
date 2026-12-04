@@ -150,11 +150,28 @@
                     </div>
 
                 </div>
+		
+		<div class="tag-manager">
+
+                <h3>My Tags</h3>
+
+    		<div class="tag-create">
+        		<input type="text" id="newTagName" placeholder="Enter a tag name">
+        		<input type="color" id="newTagColor" value="#808080">
+			<button type="button" id="createTagButton"> Create Tag </button>
+		</div>
+
+    		<div id="tagList" class="tag-list"></div>
+
+		</div>
 
                 <!-- Form used to enter and submit a new task. -->
                 <form id="taskForm">
 
-                    <input
+      
+
+
+              <input
                         type="text"
                         id="title"
                         placeholder="Task title"
@@ -178,6 +195,15 @@
                         <option value="Medium" selected>Medium</option>
                         <option value="High">High</option>
                     </select>
+
+			<div class="form-group">
+			    <label for="taskTags">Tags</label>
+
+			    <select id="taskTags" multiple>
+			    </select>
+
+			    <small>Hold Ctrl (or Cmd on Mac) to select multiple tags.</small>
+			</div>
 
                     <button type="submit">Add Task</button>
 
