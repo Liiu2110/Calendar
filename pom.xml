@@ -1,12 +1,14 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Maven configuration file: defines the project, dependencies, and build settings. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
          https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
+    <!-- Defines the Maven project model version. -->
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Inherits dependency and plugin configurations from Spring Boot. -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -14,27 +16,37 @@
         <relativePath/>
     </parent>
 
+    <!-- Identifies the Chronos project. -->
     <groupId>com.chronos</groupId>
     <artifactId>chronos</artifactId>
     <version>1.0.0</version>
 
+    <!-- Specifies the Java version used by the project. -->
     <properties>
         <java.version>21</java.version>
     </properties>
 
+    <!-- External libraries required by the application. -->
     <dependencies>
+
+        <!-- Provides Spring Boot web functionality and REST API support. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
     </dependencies>
 
+    <!-- Build configuration and Maven plugins. -->
     <build>
         <plugins>
+
+            <!-- Allows Maven to package and run the Spring Boot application. -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
         </plugins>
     </build>
 

@@ -2,22 +2,28 @@
 <html lang="en">
 
 <head>
+    <!-- Defines the character encoding and responsive page dimensions. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Browser tab title. -->
     <title>Chronos - Personal Calendar</title>
 
+    <!-- Connects the HTML page to its stylesheet. -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- Main container holding the sidebar and page content. -->
     <div class="container">
 
+        <!-- Sidebar navigation. -->
         <aside class="sidebar">
 
             <h2>Chronos.</h2>
 
+            <!-- Links to different sections of the dashboard. -->
             <nav>
                 <a href="#dashboard">Dashboard</a>
                 <a href="#calendar">Calendar</a>
@@ -30,8 +36,10 @@
 
         </aside>
 
+        <!-- Main area containing all dashboard sections. -->
         <main class="main-content">
 
+            <!-- Dashboard heading and today's date. -->
             <header id="dashboard">
 
                 <div>
@@ -39,12 +47,12 @@
                     <p>Organize your time, one day at a time.</p>
                 </div>
 
+                <!-- JavaScript displays today's date here. -->
                 <span id="today"></span>
 
             </header>
 
-            <!-- Task statistics -->
-
+            <!-- Displays the user's task statistics. -->
             <section class="overview">
 
                 <div class="overview-card">
@@ -64,10 +72,10 @@
 
             </section>
 
-            <!-- Monthly Calendar -->
-
+            <!-- Monthly calendar and date navigation. -->
             <section class="calendar-section" id="calendar">
 
+                <!-- Calendar heading and navigation buttons. -->
                 <div class="calendar-header">
 
                     <div>
@@ -76,23 +84,14 @@
                     </div>
 
                     <div class="calendar-navigation">
-
-                        <button id="previousMonth">
-                            &lt;
-                        </button>
-
-                        <button id="todayButton">
-                            Today
-                        </button>
-
-                        <button id="nextMonth">
-                            &gt;
-                        </button>
-
+                        <button id="previousMonth">&lt;</button>
+                        <button id="todayButton">Today</button>
+                        <button id="nextMonth">&gt;</button>
                     </div>
 
                 </div>
 
+                <!-- Calendar grid containing weekday labels and date buttons. -->
                 <div class="calendar-grid">
 
                     <div class="weekday">Sun</div>
@@ -103,15 +102,15 @@
                     <div class="weekday">Fri</div>
                     <div class="weekday">Sat</div>
 
+                    <!-- JavaScript generates the calendar dates inside this element. -->
                     <div id="calendarDays"></div>
 
                 </div>
 
+                <!-- Displays tasks scheduled for the selected calendar date. -->
                 <div class="selected-day">
 
-                    <h3 id="selectedDateTitle">
-                        Selected Date
-                    </h3>
+                    <h3 id="selectedDateTitle">Selected Date</h3>
 
                     <div id="selectedDayTasks">
                         No tasks scheduled.
@@ -121,37 +120,38 @@
 
             </section>
 
-            <!-- Create Task -->
-
+            <!-- Task creation form and reusable task templates. -->
             <section class="task-section" id="addTask">
 
                 <h2>Add a New Task</h2>
-		
-		<div class="template-section">
 
-		    <h3>Quick Templates</h3>
+                <!-- Buttons that automatically fill in common task details. -->
+                <div class="template-section">
 
-		    <div class="template-buttons">
+                    <h3>Quick Templates</h3>
 
-		        <button type="button" class="template-btn"
-		            data-template="test">
-		            📝 Test
-		        </button>
+                    <div class="template-buttons">
 
-		        <button type="button" class="template-btn"
-		            data-template="homework">
-		            📚 Homework
-		        </button>
+                        <button type="button" class="template-btn"
+                            data-template="test">
+                            📝 Test
+                        </button>
 
-		        <button type="button" class="template-btn"
-		            data-template="birthday">
-		            🎂 Birthday
-		        </button>
+                        <button type="button" class="template-btn"
+                            data-template="homework">
+                            📚 Homework
+                        </button>
 
-		    </div>
+                        <button type="button" class="template-btn"
+                            data-template="birthday">
+                            🎂 Birthday
+                        </button>
 
-		</div>
+                    </div>
 
+                </div>
+
+                <!-- Form used to enter and submit a new task. -->
                 <form id="taskForm">
 
                     <input
@@ -167,27 +167,16 @@
                     ></textarea>
 
                     <label>Scheduled Date</label>
-
-                    <input
-                        type="date"
-                        id="scheduledDate"
-                    >
+                    <input type="date" id="scheduledDate">
 
                     <label>Deadline</label>
-
-                    <input
-                        type="date"
-                        id="deadline"
-                    >
+                    <input type="date" id="deadline">
 
                     <label>Priority</label>
-
                     <select id="priority">
-
                         <option value="Low">Low</option>
                         <option value="Medium" selected>Medium</option>
                         <option value="High">High</option>
-
                     </select>
 
                     <button type="submit">Add Task</button>
@@ -196,12 +185,12 @@
 
             </section>
 
-            <!-- All Tasks -->
-
+            <!-- Displays all tasks saved by the user. -->
             <section class="task-section" id="tasks">
 
                 <h2>My Tasks</h2>
 
+                <!-- JavaScript dynamically inserts task cards here. -->
                 <div id="taskList"></div>
 
             </section>
@@ -210,8 +199,8 @@
 
     </div>
 
+    <!-- Loads the JavaScript responsible for application functionality. -->
     <script src="script.js"></script>
 
 </body>
-
 </html>

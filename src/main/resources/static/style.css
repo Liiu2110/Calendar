@@ -1,21 +1,34 @@
 
+/* =========================================
+   GENERAL PAGE STYLING
+   ========================================= */
+
+/* Reset default browser spacing and use consistent box sizing. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Set the default font, background, and text color. */
 body {
     font-family: Arial, sans-serif;
     background: #f4f5f9;
     color: #25263a;
 }
 
+/* Main container holding the sidebar and page content. */
 .container {
     display: flex;
     min-height: 100vh;
 }
 
+
+/* =========================================
+   SIDEBAR NAVIGATION
+   ========================================= */
+
+/* Style the sidebar on the left side of the dashboard. */
 .sidebar {
     width: 230px;
     background: #25263a;
@@ -25,16 +38,19 @@ body {
     flex-direction: column;
 }
 
+/* Add spacing below the Chronos heading. */
 .sidebar h2 {
     margin-bottom: 50px;
 }
 
+/* Arrange navigation links vertically. */
 .sidebar nav {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
+/* Style individual navigation links. */
 .sidebar a {
     color: #c6c7d3;
     text-decoration: none;
@@ -42,23 +58,32 @@ body {
     border-radius: 8px;
 }
 
+/* Highlight navigation links when hovered or active. */
 .sidebar a:hover,
 .sidebar a.active {
     background: #41425d;
     color: white;
 }
 
+/* Position the sidebar description at the bottom. */
 .sidebar-footer {
     margin-top: auto;
     font-size: 12px;
     color: #aaa;
 }
 
+
+/* =========================================
+   MAIN DASHBOARD
+   ========================================= */
+
+/* Allow the main content to occupy the remaining space. */
 .main-content {
     flex: 1;
     padding: 40px;
 }
 
+/* Arrange the dashboard heading and date horizontally. */
 header {
     display: flex;
     justify-content: space-between;
@@ -66,14 +91,22 @@ header {
     margin-bottom: 30px;
 }
 
+/* Add spacing below the main heading. */
 header h1 {
     margin-bottom: 8px;
 }
 
+/* Use a lighter color for descriptive text. */
 header p {
     color: #777;
 }
 
+
+/* =========================================
+   TASK STATISTICS
+   ========================================= */
+
+/* Display the three task statistics in equal columns. */
 .overview {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -81,6 +114,7 @@ header p {
     margin-bottom: 30px;
 }
 
+/* Style each statistics card. */
 .overview-card {
     background: white;
     padding: 25px;
@@ -88,17 +122,25 @@ header p {
     box-shadow: 0 2px 8px #00000008;
 }
 
+/* Style the labels inside statistics cards. */
 .overview-card h3 {
     color: #777;
     font-size: 14px;
 }
 
+/* Make the statistics numbers larger and more noticeable. */
 .overview-card p {
     font-size: 30px;
     font-weight: bold;
     margin-top: 15px;
 }
 
+
+/* =========================================
+   TASK SECTIONS AND FORM
+   ========================================= */
+
+/* Give task sections a white background and rounded corners. */
 .task-section {
     background: white;
     padding: 25px;
@@ -106,16 +148,19 @@ header p {
     margin-bottom: 25px;
 }
 
+/* Add spacing below task section headings. */
 .task-section h2 {
     margin-bottom: 20px;
 }
 
+/* Arrange form elements vertically. */
 form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
+/* Apply consistent styling to form inputs and dropdowns. */
 input, textarea, select {
     padding: 12px;
     border: 1px solid #ddd;
@@ -123,11 +168,18 @@ input, textarea, select {
     font: inherit;
 }
 
+/* Allow the description field to be resized vertically. */
 textarea {
     resize: vertical;
     min-height: 80px;
 }
 
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+/* Set the default appearance of buttons. */
 button {
     padding: 12px;
     border: none;
@@ -138,10 +190,17 @@ button {
     font-size: 14px;
 }
 
+/* Darken buttons when the user hovers over them. */
 button:hover {
     background: #41427f;
 }
 
+
+/* =========================================
+   TASK CARDS
+   ========================================= */
+
+/* Style individual task cards. */
 .task-card {
     padding: 18px;
     border: 1px solid #eee;
@@ -149,48 +208,65 @@ button:hover {
     margin-bottom: 12px;
 }
 
+/* Add spacing below task titles. */
 .task-card h3 {
     margin-bottom: 8px;
 }
 
+/* Style task descriptions and additional information. */
 .task-card p {
     margin-bottom: 8px;
     color: #777;
 }
 
+/* Arrange task action buttons horizontally. */
 .task-actions {
     display: flex;
     gap: 8px;
     margin-top: 12px;
 }
 
+/* Reduce the padding of buttons inside task cards. */
 .task-actions button {
     padding: 8px 12px;
 }
 
+/* Visually distinguish completed tasks. */
 .completed {
     text-decoration: line-through;
     color: #999;
 }
 
+/* Style task priority labels. */
 .priority {
     font-size: 12px;
     font-weight: bold;
 }
 
+
+/* =========================================
+   RESPONSIVE DASHBOARD
+   ========================================= */
+
+/* Adjust the dashboard layout for smaller screens. */
 @media (max-width: 750px) {
+
+    /* Reduce the sidebar width. */
     .sidebar {
         width: 150px;
     }
 
+    /* Reduce the main content padding. */
     .main-content {
         padding: 20px;
     }
 
+    /* Stack statistics cards vertically. */
     .overview {
         grid-template-columns: 1fr;
     }
 
+    /* Stack the heading and date vertically. */
     header {
         align-items: flex-start;
         flex-direction: column;
@@ -199,8 +275,11 @@ button:hover {
 }
 
 
-/* Calendar */
+/* =========================================
+   MONTHLY CALENDAR
+   ========================================= */
 
+/* Main calendar container. */
 .calendar-section {
     background: white;
     padding: 25px;
@@ -208,6 +287,7 @@ button:hover {
     margin-bottom: 25px;
 }
 
+/* Arrange the month heading and navigation buttons. */
 .calendar-header {
     display: flex;
     justify-content: space-between;
@@ -215,26 +295,31 @@ button:hover {
     margin-bottom: 25px;
 }
 
+/* Style the calendar description. */
 .calendar-header p {
     color: #777;
     margin-top: 6px;
 }
 
+/* Arrange previous, today, and next buttons horizontally. */
 .calendar-navigation {
     display: flex;
     gap: 8px;
 }
 
+/* Give calendar navigation buttons a consistent minimum width. */
 .calendar-navigation button {
     min-width: 40px;
 }
 
+/* Create a seven-column grid for the weekdays and calendar. */
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
 }
 
+/* Style weekday labels from Sunday to Saturday. */
 .weekday {
     text-align: center;
     font-weight: bold;
@@ -242,6 +327,7 @@ button:hover {
     color: #777;
 }
 
+/* Arrange generated calendar dates into seven columns. */
 #calendarDays {
     display: grid;
     grid-column: 1 / -1;
@@ -249,6 +335,7 @@ button:hover {
     gap: 8px;
 }
 
+/* Style individual date buttons. */
 .calendar-day {
     min-height: 85px;
     background: #f7f7fa;
@@ -260,23 +347,28 @@ button:hover {
     position: relative;
 }
 
+/* Change the background when hovering over a calendar date. */
 .calendar-day:hover {
     background: #eeeeff;
 }
 
+/* Highlight the current date. */
 .calendar-day.today {
     border: 2px solid #5556a5;
 }
 
+/* Highlight the date currently selected by the user. */
 .calendar-day.selected {
     background: #e7e7ff;
     border: 2px solid #5556a5;
 }
 
+/* Make dates outside the current month less prominent. */
 .calendar-day.other-month {
     opacity: 0.35;
 }
 
+/* Display the number of scheduled tasks below each date. */
 .task-indicator {
     margin-top: 8px;
     font-size: 11px;
@@ -284,16 +376,24 @@ button:hover {
     font-weight: bold;
 }
 
+
+/* =========================================
+   SELECTED DATE TASKS
+   ========================================= */
+
+/* Separate the selected date's task list from the calendar. */
 .selected-day {
     border-top: 1px solid #eee;
     margin-top: 25px;
     padding-top: 20px;
 }
 
+/* Add spacing below the selected date heading. */
 .selected-day h3 {
     margin-bottom: 15px;
 }
 
+/* Style individual tasks displayed under the calendar. */
 .selected-task {
     padding: 12px;
     background: #f7f7fa;
@@ -301,56 +401,74 @@ button:hover {
     margin-bottom: 10px;
 }
 
+/* Style additional information about selected date tasks. */
 .selected-task p {
     color: #777;
     font-size: 13px;
     margin-top: 5px;
 }
 
+
+/* =========================================
+   RESPONSIVE CALENDAR
+   ========================================= */
+
+/* Adjust calendar dimensions for smaller screens. */
 @media (max-width: 750px) {
 
+    /* Stack the calendar heading and navigation buttons. */
     .calendar-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 15px;
     }
 
+    /* Reduce spacing between calendar columns. */
     .calendar-grid {
         gap: 3px;
     }
 
+    /* Reduce spacing between calendar dates. */
     #calendarDays {
         gap: 3px;
     }
 
+    /* Reduce date cell size and padding. */
     .calendar-day {
         min-height: 60px;
         padding: 5px;
         font-size: 12px;
     }
 
+    /* Make task indicators smaller on mobile screens. */
     .task-indicator {
         font-size: 9px;
     }
 }
 
 
-/* Task Templates */
+/* =========================================
+   TASK TEMPLATES
+   ========================================= */
 
+/* Add spacing below the quick templates section. */
 .template-section {
     margin-bottom: 25px;
 }
 
+/* Add spacing below the templates heading. */
 .template-section h3 {
     margin-bottom: 12px;
 }
 
+/* Arrange template buttons horizontally and allow wrapping. */
 .template-buttons {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
 }
 
+/* Give template buttons a lighter appearance than regular buttons. */
 .template-btn {
     background: #eeeeff;
     color: #44458b;
@@ -359,6 +477,7 @@ button:hover {
     border-radius: 8px;
 }
 
+/* Change the template button background when hovered. */
 .template-btn:hover {
     background: #ddddff;
 }
