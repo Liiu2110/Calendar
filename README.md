@@ -76,6 +76,9 @@ Chronos includes predefined task templates to simplify task creation:
 
 Templates automatically populate the task form, while allowing users to customize the information before saving.
 
+### Video Walkthrough
+https://drive.google.com/file/d/1UX4mUzEZ6NyyCpITYmIyhJB43l0IwkC3/view?usp=sharing
+
 ## 3. Technology Stack
 
 | Technology | Purpose |
@@ -164,7 +167,7 @@ Once the application starts successfully, the backend will be available on port 
 Open a web browser and navigate to:
 
 ```text
-http://localhost:8080
+http://localhost:8081
 ```
 
 The Chronos dashboard should appear.
